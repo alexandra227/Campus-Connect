@@ -1,0 +1,48 @@
+/*
+ * student.css — CampusConnect Student Portal
+ * Supplementary styles — core theme is in Header.php
+ * New layout: top navigation + horizontal tab bar (no sidebar)
+ */
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ── Focus ring (accessibility) ── */
+button:focus-visible, a:focus-visible, input:focus-visible {
+  outline: 2.5px solid #D91636;
+  outline-offset: 2px;
+}
+
+/* ── FullCalendar brand overrides ── */
+.fc-button-primary { background: linear-gradient(135deg,#D91636,#FF4D6D) !important; border-color: #D91636 !important; font-weight: 700 !important; }
+.fc-button-primary:hover { background: #A90D25 !important; border-color: #A90D25 !important; }
+.fc-today-button { background: #fff !important; border-color: #E2E8F0 !important; color: #475569 !important; }
+.fc-day-today { background: rgba(217,22,54,0.04) !important; }
+.fc-day-today .fc-daygrid-day-number { color: #D91636 !important; font-weight: 800 !important; }
+
+/* ── Tab bar active indicator animation ── */
+.subnav-link {
+  position: relative;
+}
+.subnav-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0; right: 0;
+  height: 2.5px;
+  background: #D91636;
+  border-radius: 2px 2px 0 0;
+  animation: tabSlideIn 0.2s ease;
+}
+@keyframes tabSlideIn {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* ── Welcome hero responsive tweaks ── */
+@media (max-width: 640px) {
+  .welcome-illus { display: none; }
+}
